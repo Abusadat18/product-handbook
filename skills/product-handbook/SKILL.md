@@ -46,7 +46,7 @@ At the Idea stage, if the user gave no description, ask a short set of questions
 ## Step 3: Collect the facts
 
 - **Trust order:** working code first, then recent commits, then the user's words, then design documents. Old design documents often describe a different plan. When a document and the code disagree, the code describes the current product. Record the disagreement as a risk only when it can mislead people.
-- **Large codebases:** start parallel subagents, one for each area (for example auth and roles, each main feature area, billing, integrations, deploy). Ask each one for product facts: what a user can do, the rules that change behaviour, the status, and the gaps. Tell them that file names are only for their own verification and do not go in the report.
+- **Large codebases:** if your agent can start subagents, start them in parallel, one for each area (for example auth and roles, each main feature area, billing, integrations, deploy). Ask each one for product facts: what a user can do, the rules that change behaviour, the status, and the gaps. Tell them that file names are only for their own verification and do not go in the report.
 - For each feature, find:
   - What the user can do, in user words.
   - The rules that a product person must know. For example limits, legal rules, or a choice that prevents a disaster. Include the reason when it is not obvious.
@@ -105,11 +105,11 @@ A skill starts only when a request matches its description. A request such as "f
 
 Do this step in Create and Refresh mode.
 
-1. Find the project instruction files at the repository root: `CLAUDE.md`, `.claude/CLAUDE.md` and `AGENTS.md`. In a workspace with many repositories, also look at the workspace root.
+1. Find the project instruction files at the repository root, for example `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` and the files in `.cursor/rules/`. In a workspace with many repositories, also look at the workspace root.
 2. Look for a block between `<!-- product-handbook:start -->` and `<!-- product-handbook:end -->`.
    - If the block exists, replace it with the current block. Do not add a second block.
    - If the block does not exist, show the block to the user and ask before you add it. The instruction file belongs to the team.
-3. Add the block to each instruction file that exists. If no instruction file exists, ask the user before you create `CLAUDE.md`.
+3. Add the block to each instruction file that exists. If no instruction file exists, ask the user before you create one. Suggest `AGENTS.md`, because many agents read it. If the user uses Claude Code, suggest `CLAUDE.md`.
 4. Use the real paths of the two documents in the block, relative to the location of the instruction file.
 
 The block:

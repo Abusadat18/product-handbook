@@ -1,6 +1,6 @@
 # Product Handbook
 
-A Claude Code plugin that makes and maintains two local HTML documents for a project:
+An [Agent Skill](https://agentskills.io) that makes and maintains two local HTML documents for a project. It works with any agent that supports the `SKILL.md` format, for example Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot.
 
 1. **Product guide.** It explains the product in plain language: what it does, who uses it, how the parts work together, the status of each feature, the risks, and the open questions. It contains no file names and no code. People read it to understand the product before they give instructions to an AI assistant.
 2. **Test criteria register.** People write plain-language criteria for the behaviour that production needs. The AI assistant writes tests from those criteria, so that tests prove real behaviour and do not only pass.
@@ -17,6 +17,25 @@ The product guide is an addition to that idea. People cannot write good criteria
 
 ## Install
 
+The skill is the folder [`skills/product-handbook`](skills/product-handbook). It contains `SKILL.md` and two templates. Use one of these methods.
+
+### Any agent, with the skills CLI
+
+Run this command in your terminal:
+
+```
+npx skills add Abusadat18/product-handbook
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) asks which agents to install the skill for, and copies the folder to the correct place.
+
+### Any agent, by hand
+
+1. Download or clone this repository.
+2. Copy the `skills/product-handbook` folder into the skills folder of your agent. For the location, see the documentation of your agent.
+
+### Claude Code, as a plugin
+
 Run these commands in Claude Code:
 
 ```
@@ -24,18 +43,21 @@ Run these commands in Claude Code:
 /plugin install product-handbook@abusadat18
 ```
 
-To get a new version, run `/plugin marketplace update abusadat18`.
+To get a new version, run `/plugin marketplace update abusadat18`. In a plugin, the skill command is `/product-handbook:product-handbook`.
+
+### Claude apps (claude.ai and desktop)
+
+1. Make a zip file of the `skills/product-handbook` folder.
+2. Upload the zip file in **Settings → Capabilities → Skills**.
 
 ## Use
 
-Ask Claude in plain words. For example:
+Ask your agent in plain words. For example:
 
 - "Create a product guide and test criteria for this project."
 - "Refresh the product guide. We added billing."
 - "Add a criterion: a customer must never see another customer's invoices."
 - "Write tests for the AUTH criteria."
-
-You can also start the skill directly with `/product-handbook:product-handbook`.
 
 ## What the skill does
 
@@ -44,11 +66,11 @@ You can also start the skill directly with `/product-handbook:product-handbook`.
 - It finds the project stage from the code, and it marks each feature `Built`, `Partial`, `Planned` or `Mock`.
 - It suggests criteria only with the status `Proposed`. Only a person can accept a criterion.
 - It writes tests only for accepted criteria, puts the criterion ID in the test name, and never weakens a test to make it pass.
-- It asks before it adds a short rule block to the project's `CLAUDE.md` or `AGENTS.md`. This rule keeps the guide up to date in later sessions.
+- It asks before it adds a short rule block to the project instruction file, for example `AGENTS.md` or `CLAUDE.md`. This rule keeps the guide up to date in later sessions.
 
 ## Writing style
 
-By default, the documents use ASD-STE100 Simplified Technical English. To use a different style, write it in your project instructions or tell Claude.
+By default, the documents use ASD-STE100 Simplified Technical English. To use a different style, write it in your project instructions or tell your agent.
 
 ## License
 

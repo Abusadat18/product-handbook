@@ -1,6 +1,6 @@
 {
   "name": "product-handbook",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create and maintain a plain-language product guide and a test criteria register for any project, and write tests from human-owned criteria.",
   "author": {
     "name": "Abu Sadat Ansari",
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/Abusadat18/product-handbook",
   "repository": "https://github.com/Abusadat18/product-handbook",
   "license": "MIT",
-  "keywords": ["documentation", "product-guide", "testing", "test-criteria", "onboarding"]
+  "keywords": ["agent-skills", "documentation", "product-guide", "testing", "test-criteria", "onboarding"]
 }
