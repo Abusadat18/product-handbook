@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{PRODUCT}} Test Criteria</title>
+<!--
+  Template from the product-handbook skill.
+  Replace {{...}} placeholders. Make one area section for each feature area of the product.
+  Row statuses: Proposed (AI suggestion, waiting for a person), To do, Tested, Removed.
+  Never change, renumber or delete a criterion that a person wrote.
+-->
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f5f6f8; --text: #1c1f24; --text-soft: #4f5662;
+  --border: #d9dde3; --accent: #3451b2; --accent-soft: #e8ecfa;
+  --warn-bg: #fff6e0; --warn-border: #e0b44a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --bg-soft: #1c1f24; --text: #e6e8eb; --text-soft: #a7adb7;
+    --border: #343941; --accent: #8fa6ff; --accent-soft: #232b45;
+    --warn-bg: #2e2614; --warn-border: #a07b25;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; overflow-wrap: break-word;
+}
+main { max-width: 960px; margin: 0 auto; padding: 24px 24px 80px; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+h3 { font-size: 18px; margin: 28px 0 6px; }
+a { color: var(--accent); }
+.meta { color: var(--text-soft); font-size: 14px; margin-bottom: 20px; }
+.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 4px; margin: 14px 0; }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+.table-wrap { overflow-x: auto; margin: 8px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); }
+td.id { white-space: nowrap; font-weight: 600; width: 1%; }
+td.p, td.st { white-space: nowrap; width: 1%; }
+td.empty { color: var(--text-soft); font-style: italic; }
+.areas { columns: 2 220px; padding-left: 20px; }
+@media (max-width: 640px) { main { padding: 16px 16px 60px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>{{PRODUCT}} Test Criteria</h1>
+<div class="meta">Last updated: {{YYYY-MM-DD}} · Companion document: {{product-guide.html}}</div>
+
+<p>This document lists what the product must do in production. People write the criteria. The AI assistant writes the tests from them.</p>
+<p>A criterion describes behaviour that a user or a customer can see. It does not describe code. If a test passes but the criterion is false in production, the test is wrong.</p>
+<div class="callout warn">Keep this file on your computer only. Do not put it on a web server, and do not add it to the frontend.</div>
+
+<h2>1. How to add a criterion</h2>
+<ol>
+<li>Tell the AI assistant the criterion in plain words. For example: "A customer who unsubscribed must never get a marketing message."</li>
+<li>The assistant adds it to the correct area below, with the next ID.</li>
+<li>Give it a priority. If you do not, the assistant uses P1.</li>
+<li>Read the new line. Change the words until a stranger can say "pass" or "fail" with no doubt.</li>
+</ol>
+<p>Good criteria use these forms:</p>
+<ul>
+<li><strong>When</strong> &lt;something happens&gt;, <strong>then</strong> &lt;the result that people see&gt;.</li>
+<li>&lt;Something&gt; <strong>must never</strong> happen.</li>
+<li>&lt;Something&gt; <strong>must</strong> be true, also when &lt;a problem happens&gt;.</li>
+</ul>
+<p>Use real numbers where they matter, for example "within 5 minutes" or "at most 1,000 messages a day".</p>
+
+<h3>Priority</h3>
+<div class="table-wrap"><table>
+<tr><th>Priority</th><th>Meaning</th></tr>
+<tr><td>P0</td><td>A failure leaks data between clients, loses or misstates money, sends unwanted messages, or stops the product.</td></tr>
+<tr><td>P1</td><td>A failure stops a main user task.</td></tr>
+<tr><td>P2</td><td>Everything else.</td></tr>
+</table></div>
+
+<h3>Test status</h3>
+<ul>
+<li><strong>Proposed</strong>: the AI assistant suggested it. A person must accept it before tests are written.</li>
+<li><strong>To do</strong>: a person accepted it. No test exists yet.</li>
+<li><strong>Tested</strong>: a test exists, it passes, and it fails when the behaviour is broken.</li>
+<li><strong>Removed</strong>: the criterion no longer applies. Keep the line and the ID.</li>
+</ul>
+
+<h2>2. Rules for the AI assistant</h2>
+<p>These rules apply each time that the assistant writes or changes a test.</p>
+<ol>
+<li>Write tests only from a criterion in this document with the status To do or Tested. Never write a test for a Proposed criterion. Put the criterion ID in the test name.</li>
+<li>Test the criterion as written. Do not test what the code happens to do today.</li>
+<li>Before you mark a test as Tested, break the behaviour for a short time and make sure that the test fails.</li>
+<li>When a test fails, fix the code. Do not change the test to make it pass.</li>
+<li>If you think that the criterion is wrong, stop and ask the owner. Do not change the criterion yourself.</li>
+<li>Do not delete, skip or weaken a test without the owner's agreement.</li>
+<li>For data separation between clients, test against a real database with two clients. A test with one client proves nothing.</li>
+<li>For money, check the final balance and the history of charges, not only the response.</li>
+<li>For outside providers (payment, email, messaging and similar), use responses in the real format of the provider.</li>
+<li>For access rules, also test the case that must fail: a user without the permission, or from another client.</li>
+<li>Update the test status in this document in the same change as the test.</li>
+</ol>
+
+<h2>3. Example</h2>
+<p>This example shows the format. It is not a real criterion.</p>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Criterion</th><th>Priority</th><th>Test status</th></tr>
+<tr><td class="id">EX-001</td><td>A user of one customer account must never see, search or open the data of another customer account. This must also be true when the user changes the request by hand.</td><td class="p">P0</td><td class="st">—</td></tr>
+</table></div>
+
+<h2>4. Criteria</h2>
+<p>Areas:</p>
+<ul class="areas">
+<li><a href="#{{AREA}}">{{AREA}}: {{Area name}}</a></li>
+</ul>
+
+<h3 id="{{AREA}}">{{AREA}}: {{Area name}}</h3>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Criterion</th><th>Priority</th><th>Test status</th></tr>
+<tr><td class="empty" colspan="4">No criteria yet.</td></tr>
+</table></div>
+
+</main>
+</body>
+</html>

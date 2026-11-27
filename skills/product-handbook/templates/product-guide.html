@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{PRODUCT}} Product Guide</title>
+<!--
+  Template from the product-handbook skill.
+  Replace every {{...}} placeholder. Remove sections that do not apply.
+  Add one <section> for each feature area of the product.
+  Keep the CSS, the status label classes and the section order.
+  Do not add file names, code, endpoints, tables or config keys.
+-->
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f5f6f8; --text: #1c1f24; --text-soft: #4f5662;
+  --border: #d9dde3; --accent: #3451b2; --accent-soft: #e8ecfa;
+  --warn-bg: #fff6e0; --warn-border: #e0b44a;
+  --built: #2e7d4f; --partial: #a15c00; --planned: #6b5bb5; --mock: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --bg-soft: #1c1f24; --text: #e6e8eb; --text-soft: #a7adb7;
+    --border: #343941; --accent: #8fa6ff; --accent-soft: #232b45;
+    --warn-bg: #2e2614; --warn-border: #a07b25;
+    --built: #6fcf97; --partial: #f2b14c; --planned: #b3a6ff; --mock: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; overflow-wrap: break-word;
+}
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+nav.toc {
+  position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
+  padding: 24px 16px; border-right: 1px solid var(--border); font-size: 14px;
+}
+nav.toc ol { padding-left: 20px; margin: 8px 0; }
+nav.toc a { color: var(--text-soft); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); }
+main { padding: 24px 32px 80px; min-width: 0; }
+h1 { font-size: 30px; margin: 0 0 4px; }
+h2 { font-size: 23px; margin: 48px 0 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--accent); }
+.meta { color: var(--text-soft); font-size: 14px; margin-bottom: 20px; }
+.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 4px; margin: 14px 0; }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); }
+.s { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+.s.built { color: var(--built); } .s.partial { color: var(--partial); }
+.s.planned { color: var(--planned); } .s.mock { color: var(--mock); }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.flow span { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 14px; }
+.flow b { color: var(--text-soft); font-weight: 400; }
+dl.gloss dt { font-weight: 600; margin-top: 10px; }
+dl.gloss dd { margin: 2px 0 0 0; color: var(--text-soft); }
+@media (max-width: 860px) {
+  .layout { display: block; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); padding: 16px; }
+  main { padding: 16px 16px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+<strong>Contents</strong>
+<ol>
+<li><a href="#about">About this guide</a></li>
+<li><a href="#product">What {{PRODUCT}} is</a></li>
+<li><a href="#people">Who uses it</a></li>
+<li><a href="#system">How the system fits together</a></li>
+<li><a href="#access">Accounts, data and access</a></li>
+<li><a href="#feature-1">{{FEATURE AREA 1}}</a></li>
+<li><a href="#money">Billing and payments</a></li>
+<li><a href="#shipping">How we ship</a></li>
+<li><a href="#status">Feature status</a></li>
+<li><a href="#risks">Risks and gaps</a></li>
+<li><a href="#questions">Open product questions</a></li>
+<li><a href="#glossary">Glossary</a></li>
+</ol>
+</nav>
+<main>
+
+<h1>{{PRODUCT}} Product Guide</h1>
+<div class="meta">Last updated: {{YYYY-MM-DD}} · Stage: {{Idea | Early build | Mid-development | Production}} · Companion document: {{test-criteria.html}}</div>
+
+<section id="about">
+<h2>1. About this guide</h2>
+<p>This guide explains the {{PRODUCT}} product. It tells you what the product does, who uses it, and how the parts work together. Read it before you start work on a feature.</p>
+<p>The guide does not show file names, code or database tables. When you need that detail, ask the AI assistant in the repository. Your job is to know the product, so that you can give good instructions and judge the result.</p>
+<p>Status labels in this guide:</p>
+<ul>
+<li><span class="s built">Built</span> The feature works from the screen to the data.</li>
+<li><span class="s partial">Partial</span> Some parts work. The text tells you which parts are missing.</li>
+<li><span class="s planned">Planned</span> A design exists, but the feature does not work yet.</li>
+<li><span class="s mock">Mock</span> A screen exists, but it shows fixed sample data.</li>
+</ul>
+<div class="callout warn">Keep this file on your computer only. Do not put it on a web server, and do not add it to the frontend. It contains no secret values.</div>
+</section>
+
+<section id="product">
+<h2>2. What {{PRODUCT}} is</h2>
+<p>{{One paragraph: the product category, the problem it solves, and for whom.}}</p>
+<p>{{A short list of the main things a customer can do with it.}}</p>
+<p>{{Markets, languages or regulations that shape the product.}}</p>
+</section>
+
+<section id="people">
+<h2>3. Who uses it</h2>
+<div class="table-wrap"><table>
+<tr><th>User type</th><th>Who they are</th><th>What they do</th></tr>
+<tr><td>{{type}}</td><td>{{description}}</td><td>{{main tasks}}</td></tr>
+</table></div>
+<h3>3.1 A typical journey</h3>
+<div class="flow">
+<span>{{step 1}}</span><b>→</b><span>{{step 2}}</span><b>→</b><span>{{step 3}}</span>
+</div>
+</section>
+
+<section id="system">
+<h2>4. How the system fits together</h2>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>{{part}}</td><td>{{purpose, in one or two sentences}}</td></tr>
+</table></div>
+<h3>4.1 Outside providers</h3>
+<div class="table-wrap"><table>
+<tr><th>Need</th><th>Provider</th></tr>
+<tr><td>{{for example Email}}</td><td>{{provider}}</td></tr>
+</table></div>
+<p>{{Which work runs in the background, and what updates live.}}</p>
+</section>
+
+<section id="access">
+<h2>5. Accounts, data and access</h2>
+<p>{{How customer data is separated. Account levels. How a user gets access to more than one account.}}</p>
+<div class="table-wrap"><table>
+<tr><th>Role</th><th>Level</th><th>Typical use</th></tr>
+<tr><td>{{role}}</td><td>{{level}}</td><td>{{use}}</td></tr>
+</table></div>
+<div class="callout">{{The most important product rule about data or access, for example: every feature that stores customer data must belong to one account.}}</div>
+</section>
+
+<section id="feature-1">
+<h2>6. {{FEATURE AREA 1}}</h2>
+<p>{{Purpose of this area in one or two sentences.}}</p>
+<ul>
+<li><strong>{{Feature}}</strong> <span class="s built">Built</span>. {{What a user can do.}}</li>
+<li><strong>{{Feature}}</strong> <span class="s partial">Partial</span>. {{What works and what is missing.}}</li>
+</ul>
+<p>Important rules:</p>
+<ul>
+<li>{{A rule that changes behaviour, and why it exists.}}</li>
+</ul>
+</section>
+
+<section id="money">
+<h2>7. Billing and payments</h2>
+<p>{{What the product charges for, how customers pay, and what works today compared with the plan.}}</p>
+</section>
+
+<section id="shipping">
+<h2>8. How we ship</h2>
+<ul>
+<li>{{Branches and what deploys where.}}</li>
+<li>{{Which checks run before a deploy, and which do not.}}</li>
+<li>{{Where the product runs, and its limits.}}</li>
+</ul>
+<p>Before you change a feature, find its criteria in {{test-criteria.html}}.</p>
+</section>
+
+<section id="status">
+<h2>9. Feature status</h2>
+<div class="table-wrap"><table>
+<tr><th>Area</th><th>Status</th><th>What is missing</th></tr>
+<tr><td>{{area}}</td><td><span class="s built">Built</span></td><td>{{gaps or —}}</td></tr>
+</table></div>
+</section>
+
+<section id="risks">
+<h2>10. Risks and gaps</h2>
+<p>These items can hurt users or the business.</p>
+<h3>10.1 Security</h3>
+<ul><li>{{risk, in general words, with no secret values or locations}}</li></ul>
+<h3>10.2 Reliability</h3>
+<ul><li>{{risk}}</li></ul>
+<h3>10.3 Product</h3>
+<ul><li>{{risk}}</li></ul>
+</section>
+
+<section id="questions">
+<h2>11. Open product questions</h2>
+<ul><li>{{A decision that the product owner must make.}}</li></ul>
+</section>
+
+<section id="glossary">
+<h2>12. Glossary</h2>
+<dl class="gloss">
+<dt>{{term}}</dt><dd>{{meaning in one sentence}}</dd>
+</dl>
+</section>
+
+</main>
+</div>
+</body>
+</html>

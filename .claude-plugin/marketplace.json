@@ -1,0 +1,15 @@
+{
+  "name": "abusadat18",
+  "description": "Claude Code plugins by Abu Sadat Ansari.",
+  "owner": {
+    "name": "Abu Sadat Ansari",
+    "url": "https://github.com/Abusadat18"
+  },
+  "plugins": [
+    {
+      "name": "product-handbook",
+      "source": "./",
+      "description": "Create and maintain a plain-language product guide and a test criteria register for any project, and write tests from human-owned criteria."
+    }
+  ]
+}
