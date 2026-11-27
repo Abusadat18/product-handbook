@@ -7,17 +7,37 @@ An [Agent Skill](https://agentskills.io) that makes and maintains two local HTML
 
 The skill works at every project stage: idea, early build, mid-development, near launch, and production. When it refreshes the documents, it keeps every criterion that a person wrote.
 
-## Why
+## Why I built this
 
-The test criteria register comes from the article [The Code Nobody Reads](https://addyo.substack.com/p/the-code-nobody-reads) by Addy Osmani. The article says that "a test written or controlled by the thing it's testing doesn't prove much." A second AI model does not fix this, because it shares the blind spots of the first model. The article says that real independence comes from a different source of truth, for example "a spec a person wrote".
+AI agents write most of my code now. I do not read every line anymore, and I think most people who work this way do not either.
 
-The register is that source of truth. People write and own the criteria. The AI assistant writes tests from them, and it cannot change, weaken or delete a criterion that a person wrote.
+Addy Osmani's article [The Code Nobody Reads](https://addyo.substack.com/p/the-code-nobody-reads) put a name on what bothered me about that. His point is not that skipping the reading is wrong. It is that "nothing replaced the reading." Teams stop looking at diffs, and green checks quietly take the place of trust.
 
-The product guide is an addition to that idea. People cannot write good criteria for a product that they do not understand. The guide explains the product in plain language, so that people can write criteria and give clear instructions to an AI assistant.
+But who writes those checks? Usually the same agent that wrote the code. A test written by the thing it tests does not prove much. It checks what the agent built, not what you needed. In the worst case, it passes without checking anything at all. A second model does not fix this, because it shares the same blind spots. Addy's answer is a separate source of truth: a spec that a person wrote.
+
+That is the **test criteria register**. You write, in plain words, what must be true. For example: "a customer must never see another customer's invoices." The agent writes tests from those lines, and it must show that each test can fail. It cannot edit your criteria, and it cannot weaken a test to turn it green. When the code is wrong, it fixes the code or tells you.
+
+The **product guide** came from a second problem. You cannot write good criteria for a product that you do not understand. When an agent builds most of it, you lose track of what the product really does. Addy says it simply: "You can only really be accountable for what you can explain." The guide is a plain-language map of the product. It shows what works, what is half-built, what is only a mock, and what can hurt you in production. Read it, understand the product, and then decide what must never break.
+
+Neither document replaces careful reading where it matters. They give you a way to know what you ship when you cannot read all of it.
 
 ## Install
 
 The skill is the folder [`skills/product-handbook`](skills/product-handbook). It contains `SKILL.md` and two templates. Use one of these methods.
+
+### Ask your agent
+
+Paste this message into your agent:
+
+```
+Install the product-handbook skill from https://github.com/Abusadat18/product-handbook.
+Copy the skills/product-handbook folder, with SKILL.md and the templates folder,
+into the user-level skills folder that you read skills from, so that the skill
+works in every project. If you do not know that folder, ask me. Then confirm
+that the skill is available.
+```
+
+The agent finds the correct skills folder for itself and copies the files. Start a new session after the install, because most agents load skills when a session starts.
 
 ### Any agent, with the skills CLI
 
